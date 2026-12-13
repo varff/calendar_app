@@ -134,9 +134,10 @@ button{touch-action:manipulation}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:18px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-2);min-width:0;scroll-margin-top:calc(var(--head-h) + 14px)}
 .side{display:grid;gap:16px;position:sticky;top:calc(var(--head-h) + 14px);min-width:0}
-.cal-head{display:flex;align-items:center;gap:8px;padding:var(--pad) var(--pad) 11px;flex-wrap:wrap}
-.month{font-size:var(--f-xl);font-weight:800;min-width:172px;text-align:center;font-variant-numeric:tabular-nums}
-.mcount{font-size:var(--f-xs);color:var(--muted);font-weight:700;background:var(--surface-2);border:1px solid var(--line-2);padding:5px 10px;border-radius:99px}
+.cal-head{display:flex;align-items:center;gap:8px;padding:var(--pad) var(--pad) 11px;flex-wrap:wrap;min-width:0}
+.cal-meta{display:contents}
+.month{font-size:var(--f-xl);font-weight:800;min-width:172px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2}
+.mcount{margin-left:auto;font-size:var(--f-xs);color:var(--muted);font-weight:700;background:var(--surface-2);border:1px solid var(--line-2);padding:5px 10px;border-radius:99px;white-space:nowrap}
 .tools{display:flex;gap:9px;align-items:center;padding:0 var(--pad) 10px}
 .search{position:relative;flex:1 1 220px;min-width:0}
 .search .s-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
@@ -483,11 +484,14 @@ img.pc-i{object-fit:contain;padding:2px}
   input,select,textarea,.fld input,.fld select,.fld textarea,.picker select,.picker input,.mini-select select,.search input{font-size:16px}
   .filters{display:none}
   .cat-drop{display:block}
-  .cal-head{padding:12px 12px 9px;gap:6px}
-  .month{font-size:var(--f-lg);min-width:0;flex:1;order:2}
-  #btnPrev{order:1}#btnNext{order:3}#btnToday{order:4}
-  .cal-head .spacer{display:none}
-  .mcount{order:5;flex:1;text-align:center}
+  /* month header: title owns its own track, arrows can never overlap it */
+  .cal-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"prev month next" "meta meta meta";gap:9px 6px;padding:12px 12px 10px;align-items:center}
+  #btnPrev{grid-area:prev}
+  #btnNext{grid-area:next}
+  .month{grid-area:month;min-width:0;font-size:min(var(--f-lg),5vw);line-height:1.2;text-align:center;overflow-wrap:anywhere}
+  .cal-meta{grid-area:meta;display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+  #btnToday{flex:none}
+  .mcount{margin-left:0;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .tools{padding:0 12px 9px}
   .cat-drop{padding:0 12px 10px}
   .weekdays{padding:0 6px 6px}
@@ -513,7 +517,6 @@ img.pc-i{object-fit:contain;padding:2px}
   .list{padding:11px 13px 13px}
   .grid2,.tgrid{grid-template-columns:1fr 1fr}
   .tgrid .fld:last-child{grid-column:1/-1}
-  /* statistics controls: balanced, everything visible */
   .stats-bar{position:static;padding:12px}
   .sb-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
   .sb-row + .sb-row{margin-top:10px;padding-top:10px}
@@ -530,7 +533,7 @@ img.pc-i{object-fit:contain;padding:2px}
   .pickers{display:grid;grid-template-columns:1fr;gap:8px}
   .picker{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;width:100%}
   .picker select,.picker input{width:100%}
-  #pickYear,#pickMonth{grid-template-columns:1fr 1fr}
+  #pickMonth{grid-template-columns:1fr 1fr}
   #pickYear{grid-template-columns:1fr}
   .quick-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .quick-range button{padding:9px 6px}
@@ -566,6 +569,9 @@ img.pc-i{object-fit:contain;padding:2px}
   .brand-t{display:none}
   .srow{grid-template-columns:20px auto minmax(0,1fr) auto;gap:8px;padding:8px 9px}
   #perSeg button{padding:9px 2px;font-size:calc(var(--f-xs) - .5px)}
+  .cal-head{gap:8px 4px}
+  .month{font-size:min(var(--f-lg),4.8vw)}
+  .mcount{padding:5px 8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
@@ -631,8 +637,10 @@ img.pc-i{object-fit:contain;padding:2px}
           <button id="btnPrev" class="btn ghost icon" type="button" aria-label="Предыдущий месяц"><span data-ico="left"></span></button>
           <h1 class="month" id="monthLabel">—</h1>
           <button id="btnNext" class="btn ghost icon" type="button" aria-label="Следующий месяц"><span data-ico="right"></span></button>
-          <button id="btnToday" class="btn ghost sm" type="button"><span data-ico="cal"></span>Сегодня<span class="cnt" id="todayCount">0</span></button>
-          <div class="spacer"></div><div class="mcount" id="monthCount">0 событий</div>
+          <div class="cal-meta">
+            <button id="btnToday" class="btn ghost sm" type="button"><span data-ico="cal"></span>Сегодня<span class="cnt" id="todayCount">0</span></button>
+            <div class="mcount" id="monthCount">0 событий</div>
+          </div>
         </div>
         <div class="tools">
           <div class="search"><span class="s-ico" data-ico="search"></span>
@@ -677,7 +685,7 @@ img.pc-i{object-fit:contain;padding:2px}
         <div class="seg" id="perSeg">
           <button type="button" data-per="month"><span class="pl">Месяц</span></button>
           <button type="button" data-per="year"><span class="pl">Год</span></button>
-          <button type="button" data-per="lastYear" class="has-alt"><span class="pl">Последний год</span><span class="ps"> Последний год</span></button>
+          <button type="button" data-per="lastYear" class="has-alt"><span class="pl">Последний год</span><span class="ps">365 дней</span></button>
           <button type="button" data-per="range"><span class="pl">Период</span></button>
           <button type="button" data-per="all"><span class="pl">Всё время</span></button>
         </div>
@@ -1405,7 +1413,7 @@ function renderPie(dist,total,sel,r){
     return`<button type="button" class="${sel&&sel.id!==d.cat.id?'dim':''}" data-stat-cat="${esc(d.cat.id)}" data-hov="${esc(d.cat.id)}"
       style="--c:${d.cat.color};--t:${onColor(d.cat.color)};width:${w}%"
       title="${esc(d.cat.name)}: ${d.count} из ${total} — ${pct(share)}" aria-label="${esc(d.cat.name)}: ${pct(share)}">${share>=.09?Math.round(share*100)+'%':''}</button>`}).join('');
-  $('#pieNote').innerHTML=`Диаграмма, лента и список показывают одни и те же доли; нажмите на сектор, чтобы разобрать категорию по месяцам и годам.`;
+  $('#pieNote').innerHTML=`Доля категории = её события ÷ все события периода. Например: <b>${esc(dist[0].cat.name)} — ${dist[0].count} ÷ ${total} = ${pct(dist[0].count/total)}</b>. Диаграмма, лента и список показывают одни и те же доли; нажмите на сектор, чтобы разобрать категорию по месяцам и годам.`;
   $('#btnClearCat').hidden=!sel;
 }
 function renderList(dist,total,sel,r){

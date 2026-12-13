@@ -1,4 +1,4 @@
-const CACHE = 'calendar-pwa-v9';
+const CACHE = 'calendar-pwa-v10';
 const CORE = ['./', './index.html', './icon.svg'];
 
 self.addEventListener('install', e => {
