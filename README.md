@@ -29,16 +29,3 @@ This project is a **single HTML file** with zero dependencies that:
 - turns your history into readable statistics instead of a wall of text,
 - lets you repaint the entire interface in one click and install it on your phone.
 
----
-
-## Quick start
-
-```bash
-# 1 — clone
-git clone https://github.com/<your-name>/calendar.git
-cd calendar
-
-# 2 — serve (any static server works)
-npx serve .
-# or
-python3 -m http.server 8080
