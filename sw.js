@@ -1,5 +1,5 @@
-const CACHE = 'calendar-pwa-v3';
-const CORE = ['./', './index.html'];
+const CACHE = 'calendar-pwa-v9';
+const CORE = ['./', './index.html', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
