@@ -32,5 +32,7 @@ This project is a **single HTML file** with zero dependencies that:
 ## How to use
 open https://varff.github.io/calendar_app/
 iPhone/iPad: Open the external link in Safari → tap "Share" → select "Add to Home Screen" → tap "Add." A calendar icon will appear; launching it will open the app without an address bar.
+
 Android/Chrome: Open the external link → tap the "Install" button in the app header (or go to the menu ⋮ → "Install app").
+
 PC: Look for the install icon in the address bar of Chrome or Edge.
