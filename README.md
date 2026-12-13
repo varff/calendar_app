@@ -17,29 +17,6 @@ Categories with emoji or custom images, per-category time ranges, reminders, liv
 
 ---
 
-## Table of contents
-
-- [Why this calendar](#why-this-calendar)
-- [Quick start](#quick-start)
-- [Install it as a real app](#install-it-as-a-real-app)
-- [Features](#features)
-  - [Calendar](#calendar)
-  - [Categories](#categories)
-  - [Events & time](#events--time)
-  - [Statistics](#statistics)
-  - [Appearance](#appearance)
-  - [Reminders](#reminders)
-  - [Data & privacy](#data--privacy)
-- [Keyboard shortcuts](#keyboard-shortcuts)
-- [Project structure](#project-structure)
-- [Data model](#data-model)
-- [Deployment](#deployment)
-- [Browser support](#browser-support)
-- [Technical notes](#technical-notes)
-- [Roadmap](#roadmap)
-- [License](#license)
-
----
 
 ## Why this calendar
 
