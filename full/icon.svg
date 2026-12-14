@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Calendar">
+<defs>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F0505A"/>
+<stop offset="1" stop-color="#D62F38"/>
+</linearGradient>
+</defs>
+<rect x="17" y="5" width="7" height="13" rx="3.5" fill="#C7D3E0"/>
+<rect x="40" y="5" width="7" height="13" rx="3.5" fill="#C7D3E0"/>
+<rect x="5" y="11" width="54" height="48" rx="9" fill="#FBFAFA" stroke="#E7E1DE" stroke-width="1.2"/>
+<path d="M5 20a9 9 0 0 1 9-9h36a9 9 0 0 1 9 9v6H5z" fill="url(#band)"/>
+<g fill="#E83B42">
+<circle cx="14.5" cy="34" r="3.1"/><circle cx="23.5" cy="34" r="3.1"/><circle cx="32.5" cy="34" r="3.1"/><circle cx="41.5" cy="34" r="3.1"/><circle cx="50.5" cy="34" r="3.1"/>
+<circle cx="14.5" cy="43" r="3.1"/><circle cx="23.5" cy="43" r="3.1"/><circle cx="32.5" cy="43" r="3.1"/><circle cx="41.5" cy="43" r="3.1"/><circle cx="50.5" cy="43" r="3.1"/>
+<circle cx="14.5" cy="52" r="3.1"/><circle cx="23.5" cy="52" r="3.1"/><circle cx="32.5" cy="52" r="3.1"/><circle cx="41.5" cy="52" r="3.1"/>
+</g>
+</svg>
